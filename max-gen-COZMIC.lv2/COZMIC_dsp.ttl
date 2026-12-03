@@ -57,15 +57,6 @@
     lv2:port [
         a lv2:InputPort, lv2:ControlPort ;
         lv2:index 4 ;
-        lv2:name "Disto" ;
-        lv2:symbol "Disto" ;
-        lv2:default 0 ;
-        lv2:minimum 0 ;
-        lv2:maximum 2 ;
-    ] ,
-    [
-        a lv2:InputPort, lv2:ControlPort ;
-        lv2:index 5 ;
         lv2:name "Filter" ;
         lv2:symbol "Filter" ;
         lv2:default 0 ;
@@ -74,7 +65,7 @@
     ] ,
     [
         a lv2:InputPort, lv2:ControlPort ;
-        lv2:index 6 ;
+        lv2:index 5 ;
         lv2:name "Filter_On" ;
         lv2:symbol "Filter_On" ;
         lv2:default 0 ;
@@ -84,7 +75,7 @@
     ] ,
     [
         a lv2:InputPort, lv2:ControlPort ;
-        lv2:index 7 ;
+        lv2:index 6 ;
         lv2:name "REC" ;
         lv2:symbol "REC" ;
         lv2:default 0 ;
@@ -94,7 +85,26 @@
     ] ,
     [
         a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 7 ;
+        lv2:name "RandSpdOn" ;
+        lv2:symbol "RandSpdOn" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+	lv2:portProperty lv2:toggled;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
         lv2:index 8 ;
+        lv2:name "RandSpeed" ;
+        lv2:symbol "RandSpeed" ;
+        lv2:default 0.699999988079 ;
+        lv2:minimum 0.00999999977648 ;
+        lv2:maximum 3 ;
+    ] ,
+    [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 9 ;
         lv2:name "crossfeed" ;
         lv2:symbol "crossfeed" ;
         lv2:default 0 ;
@@ -103,7 +113,7 @@
     ] ,
     [
         a lv2:OutputPort, lv2:ControlPort ;
-        lv2:index 9 ;
+        lv2:index 10 ;
         lv2:name "delay1" ;
         lv2:symbol "delay1" ;
         lv2:default 0 ;
@@ -112,7 +122,7 @@
     ] ,
     [
         a lv2:OutputPort, lv2:ControlPort ;
-        lv2:index 10 ;
+        lv2:index 11 ;
         lv2:name "delay2" ;
         lv2:symbol "delay2" ;
         lv2:default 0 ;
@@ -121,7 +131,7 @@
     ] ,
     [
         a lv2:OutputPort, lv2:ControlPort ;
-        lv2:index 11 ;
+        lv2:index 12 ;
         lv2:name "delay3" ;
         lv2:symbol "delay3" ;
         lv2:default 0 ;
@@ -130,7 +140,7 @@
     ] ,
     [
         a lv2:OutputPort, lv2:ControlPort ;
-        lv2:index 12 ;
+        lv2:index 13 ;
         lv2:name "delay4" ;
         lv2:symbol "delay4" ;
         lv2:default 0 ;
@@ -139,7 +149,7 @@
     ] ,
     [
         a lv2:InputPort, lv2:ControlPort ;
-        lv2:index 13 ;
+        lv2:index 14 ;
         lv2:name "double" ;
         lv2:symbol "double" ;
         lv2:default 0 ;
@@ -148,7 +158,7 @@
     ] ,
     [
         a lv2:InputPort, lv2:ControlPort ;
-        lv2:index 14 ;
+        lv2:index 15 ;
         lv2:name "feedback" ;
         lv2:symbol "feedback" ;
         lv2:default 1 ;
@@ -157,7 +167,7 @@
     ] ,
     [
         a lv2:InputPort, lv2:ControlPort ;
-        lv2:index 15 ;
+        lv2:index 16 ;
         lv2:name "mix" ;
         lv2:symbol "mix" ;
         lv2:default 0.5 ;
@@ -166,18 +176,17 @@
     ] ,
     [
         a lv2:InputPort, lv2:ControlPort ;
-        lv2:index 16 ;
+        lv2:index 17 ;
         lv2:name "reset" ;
         lv2:symbol "reset" ;
         lv2:default 0 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
 	lv2:portProperty lv2:integer, lv2:toggled, mod:preferMomentaryOnByDefault ;
-
     ] ,
     [
         a lv2:InputPort, lv2:ControlPort ;
-        lv2:index 17 ;
+        lv2:index 18 ;
         lv2:name "reverse" ;
         lv2:symbol "reverse" ;
         lv2:default 0 ;
@@ -187,7 +196,7 @@
     ] ,
     [
         a lv2:InputPort, lv2:ControlPort ;
-        lv2:index 18 ;
+        lv2:index 19 ;
         lv2:name "speed" ;
         lv2:symbol "speed" ;
         lv2:default 1 ;
@@ -201,24 +210,33 @@
     ] ,
     [
         a lv2:InputPort, lv2:ControlPort ;
-        lv2:index 19 ;
+        lv2:index 20 ;
         lv2:name "time" ;
         lv2:symbol "time" ;
         lv2:default 2500 ;
         lv2:minimum 100 ;
         lv2:maximum 10000 ;
+    ] ,
+    [
+        a lv2:OutputPort, lv2:ControlPort ;
+        lv2:index 21 ;
+        lv2:name "urn" ;
+        lv2:symbol "urn" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
     ] ;
 
-    rdfs:comment "MAX gen~ based plugin, automatically generated via mod-cloud-builder" ;
+    rdfs:comment "When Rec is Off, feedback is max,when Reset is On, feedback=0" ;
 
-    mod:brand "Zwabo" ;
-    mod:label "_COZMIC" ;
+    mod:brand "zwabo" ;
+    mod:label "COZMIC" ;
 
-    doap:name "_COZMIC" ;
+    doap:name "COZMIC" ;
     doap:license <http://spdx.org/licenses/ISC.html> ;
 
     doap:maintainer [
-        foaf:name "_Zwabo" ;
+        foaf:name "zwabo" ;
         foaf:homepage <https://github.com/moddevices/max-gen-skeleton> ;
     ] ;
 
