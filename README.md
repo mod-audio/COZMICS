@@ -1,32 +1,34 @@
 # COZMIC
-4 asynchronous delay lines / Plugin lv2 build with Max Gen~ for the Mod Dwarf
+Ambiant tool with 4 asynchronous delay lines interconnected to generate continuously evolving, and meditative soundscapes. 
+Plugin lv2 build with Max Gen~ for the Mod Dwarf
 
 Parameters:
 
-REC   / activate inputs record
+Rec      activate inputs record 
+Reset   fade out and reset the audio buffers, fade time = time parameter
 
-Mix   / wet-dry mix	 
+Mix      wet-dry mix
 
-Time  / select time between 100 and 10000 ms
+Time    select time for delay 1 and 2  between 100 and 10000 ms
 
-Double   /  delay 3 and 4  volume	
+Double    delay 3 and 4 volume
 
-Reverse   / reverse delay 1 and 2
+Reverse    reverse the delay lines 
 
-Feedback  / 1 = infinite loop
+Feedback    1 = infinite loop
 
-Crossfeed   / delay 1 and delay 2 feed eachother   / and  delay 3 and delay 4 feed eachother   
+Crossfeed     delay 1 and  2 feed eachother  and delay 3 and 4 feed eachother 
+( !! beware the interaction with feedback )
 
-Speed   / select speed ( 1/2x , 1x , 2x )  for delay 1 and 2
 
-Disto   / add slight distortion in the feedback loop
+Speed        select speed ( 1/2x , 1x , 2x ) for delay 1 and 2
 
-Filter  / -100 -> 0   LP  ,   0 -> 100  HP
+RandSpdOn    Random speed On, override the SPEED selector to apply speed randomly
+RandSpeed       How quick the Random speed change
 
-Filter_On     / filter on/off
+Filter             -100 -> 0 LP , 0 -> 100 HP
 
-Reset  /  fade out and reset the audio buffers, fade time = time parameter
-
+Filter_On       filter on/off
 
 
 Mod Dwarf installation:
