@@ -37,7 +37,7 @@ Mod Dwarf installation:
 ```
   scp -rp <path to zwabo-cozmic.lv2> root@192.168.51.1:/root/.lv2
   ```
-
+DEMO here:  https://www.youtube.com/watch?v=x5tp8ZUNfwM
 
 • Enter password "mod"
 
