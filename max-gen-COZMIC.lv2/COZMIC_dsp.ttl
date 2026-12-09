@@ -8,10 +8,9 @@
 @prefix patch: <http://lv2plug.in/ns/ext/patch#> .
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix rsz:  <http://lv2plug.in/ns/ext/resize-port#> .
 @prefix spdx:  <http://spdx.org/rdf/terms#> .
 @prefix unit:  <http://lv2plug.in/ns/extensions/units#> .
-@prefix time: <http://lv2plug.in/ns/ext/time#> .
+@prefix time:  <http://lv2plug.in/ns/ext/time#> .
 
 <urn:maxgen:COZMIC>
     a lv2:DelayPlugin, lv2:Plugin, doap:Project ;
@@ -33,12 +32,16 @@
         lv2:index 0 ;
         lv2:symbol "lv2_audio_in_1" ;
         lv2:name "Audio Input 1" ;
+        pg:group <urn:maxgen:COZMIC#portGroup_dpf_stereo> ;
+        lv2:designation pg:left ;
     ] ,
     [
         a lv2:InputPort, lv2:AudioPort ;
         lv2:index 1 ;
         lv2:symbol "lv2_audio_in_2" ;
         lv2:name "Audio Input 2" ;
+        pg:group <urn:maxgen:COZMIC#portGroup_dpf_stereo> ;
+        lv2:designation pg:right ;
     ] ;
 
     lv2:port [
@@ -46,12 +49,16 @@
         lv2:index 2 ;
         lv2:symbol "lv2_audio_out_1" ;
         lv2:name "Audio Output 1" ;
+        pg:group <urn:maxgen:COZMIC#portGroup_dpf_stereo> ;
+        lv2:designation pg:left ;
     ] ,
     [
         a lv2:OutputPort, lv2:AudioPort ;
         lv2:index 3 ;
         lv2:symbol "lv2_audio_out_2" ;
         lv2:name "Audio Output 2" ;
+        pg:group <urn:maxgen:COZMIC#portGroup_dpf_stereo> ;
+        lv2:designation pg:right ;
     ] ;
 
     lv2:port [
@@ -59,6 +66,7 @@
         lv2:index 4 ;
         lv2:name "Filter" ;
         lv2:symbol "Filter" ;
+        pg:group <urn:maxgen:COZMIC#group_tone_mix> ;
         lv2:default 0 ;
         lv2:minimum -100 ;
         lv2:maximum 100 ;
@@ -68,38 +76,42 @@
         lv2:index 5 ;
         lv2:name "Filter_On" ;
         lv2:symbol "Filter_On" ;
+        pg:group <urn:maxgen:COZMIC#group_tone_mix> ;
         lv2:default 0 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
-	lv2:portProperty lv2:toggled;
+        lv2:portProperty lv2:toggled;
     ] ,
     [
         a lv2:InputPort, lv2:ControlPort ;
         lv2:index 6 ;
         lv2:name "REC" ;
         lv2:symbol "REC" ;
+        pg:group <urn:maxgen:COZMIC#group_record> ;
         lv2:default 0 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
-	lv2:portProperty lv2:toggled;
+        lv2:portProperty lv2:toggled;
     ] ,
     [
         a lv2:InputPort, lv2:ControlPort ;
         lv2:index 7 ;
         lv2:name "RandSpdOn" ;
         lv2:symbol "RandSpdOn" ;
+        pg:group <urn:maxgen:COZMIC#group_speed> ;
         lv2:default 0 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
-	lv2:portProperty lv2:toggled;
+        lv2:portProperty lv2:toggled ;
     ] ,
     [
         a lv2:InputPort, lv2:ControlPort ;
         lv2:index 8 ;
         lv2:name "RandSpeed" ;
         lv2:symbol "RandSpeed" ;
-        lv2:default 0.699999988079 ;
-        lv2:minimum 0.00999999977648 ;
+        pg:group <urn:maxgen:COZMIC#group_speed> ;
+        lv2:default 0.7 ;
+        lv2:minimum 0.01 ;
         lv2:maximum 3 ;
     ] ,
     [
@@ -107,6 +119,7 @@
         lv2:index 9 ;
         lv2:name "crossfeed" ;
         lv2:symbol "crossfeed" ;
+        pg:group <urn:maxgen:COZMIC#group_delay> ;
         lv2:default 0 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
@@ -152,6 +165,7 @@
         lv2:index 14 ;
         lv2:name "double" ;
         lv2:symbol "double" ;
+        pg:group <urn:maxgen:COZMIC#group_delay> ;
         lv2:default 0 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
@@ -161,6 +175,7 @@
         lv2:index 15 ;
         lv2:name "feedback" ;
         lv2:symbol "feedback" ;
+        pg:group <urn:maxgen:COZMIC#group_delay> ;
         lv2:default 1 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
@@ -170,6 +185,7 @@
         lv2:index 16 ;
         lv2:name "mix" ;
         lv2:symbol "mix" ;
+        pg:group <urn:maxgen:COZMIC#group_tone_mix> ;
         lv2:default 0.5 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
@@ -179,40 +195,52 @@
         lv2:index 17 ;
         lv2:name "reset" ;
         lv2:symbol "reset" ;
+        pg:group <urn:maxgen:COZMIC#group_record> ;
         lv2:default 0 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
-	lv2:portProperty lv2:integer, lv2:toggled, mod:preferMomentaryOnByDefault ;
+        lv2:portProperty lv2:integer, lv2:toggled, mod:preferMomentaryOnByDefault ;
     ] ,
     [
         a lv2:InputPort, lv2:ControlPort ;
         lv2:index 18 ;
         lv2:name "reverse" ;
         lv2:symbol "reverse" ;
+        pg:group <urn:maxgen:COZMIC#group_delay> ;
         lv2:default 0 ;
         lv2:minimum 0 ;
         lv2:maximum 1 ;
-	lv2:portProperty lv2:toggled;
+        lv2:portProperty lv2:toggled ;
     ] ,
     [
         a lv2:InputPort, lv2:ControlPort ;
         lv2:index 19 ;
         lv2:name "speed" ;
         lv2:symbol "speed" ;
-        lv2:default 1 ;
+        pg:group <urn:maxgen:COZMIC#group_speed> ;
+        lv2:default 1.0 ;
         lv2:minimum 0.5 ;
-        lv2:maximum 2 ;
-	lv2:portProperty lv2:integer;
+        lv2:maximum 2.0 ;
         lv2:portProperty lv2:enumeration ;
-        lv2:scalePoint [rdfs:label "HALF SPEED"; rdf:value 0.5];
-        lv2:scalePoint [rdfs:label "NORMAL"; rdf:value 1.0];
-        lv2:scalePoint [rdfs:label "DOUBLE SPEED"; rdf:value 2.0];
+        lv2:scalePoint [
+            rdfs:label "HALF SPEED" ;
+            rdf:value 0.5
+        ],
+        [
+            rdfs:label "NORMAL" ;
+            rdf:value 1.0
+        ],
+        [ 
+            rdfs:label "DOUBLE SPEED";
+            rdf:value 2.0
+        ] ;
     ] ,
     [
         a lv2:InputPort, lv2:ControlPort ;
         lv2:index 20 ;
         lv2:name "time" ;
         lv2:symbol "time" ;
+        pg:group <urn:maxgen:COZMIC#group_delay> ;
         lv2:default 2500 ;
         lv2:minimum 100 ;
         lv2:maximum 10000 ;
@@ -227,13 +255,15 @@
         lv2:maximum 1 ;
     ] ;
 
-    rdfs:comment "When Rec is Off, feedback is max,when Reset is On, feedback=0" ;
+    rdfs:comment """
+Ambient tool with 4 asynchronous delay lines, a crossfeed between the lines and more features
+""" ;
 
     mod:brand "zwabo" ;
     mod:label "COZMIC" ;
 
     doap:name "COZMIC" ;
-    doap:license <http://spdx.org/licenses/ISC.html> ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-or-later.html> ;
 
     doap:maintainer [
         foaf:name "zwabo" ;
@@ -241,4 +271,34 @@
     ] ;
 
     lv2:microVersion 0 ;
-    lv2:minorVersion 0 .
+    lv2:minorVersion 1 .
+
+<urn:maxgen:COZMIC#portGroup_dpf_stereo>
+    a pg:Group , pg:StereoGroup ;
+    lv2:name "Stereo" ;
+    lv2:symbol "dpf_stereo" .
+
+# Port groups (MOD OS 1.14 settings panel), added 2026-12
+<urn:maxgen:COZMIC#group_record>
+    a pg:InputGroup ;
+    lv2:symbol "record" ;
+    lv2:name "Record" ;
+    lv2:index 0 .
+
+<urn:maxgen:COZMIC#group_delay>
+    a pg:InputGroup ;
+    lv2:symbol "delay_lines" ;
+    lv2:name "Delay lines" ;
+    lv2:index 1 .
+
+<urn:maxgen:COZMIC#group_speed>
+    a pg:InputGroup ;
+    lv2:symbol "speed_group" ;
+    lv2:name "Speed" ;
+    lv2:index 2 .
+
+<urn:maxgen:COZMIC#group_tone_mix>
+    a pg:InputGroup ;
+    lv2:symbol "tone_mix" ;
+    lv2:name "Tone & Mix" ;
+    lv2:index 3 .

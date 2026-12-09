@@ -1,5 +1,5 @@
 # COZMIC
-Ambiant tool with 4 asynchronous delay lines interconnected to generate continuously evolving, and meditative soundscapes. 
+Ambient tool with 4 asynchronous delay lines interconnected to generate continuously evolving, and meditative soundscapes. 
 Plugin lv2 build with Max Gen~ for the Mod Dwarf
 
 Parameters:
@@ -42,3 +42,9 @@ Mod Dwarf installation:
 • Enter password "mod"
 
 • Reboot Mod Dwarf
+
+Links:
+
+Manual    https://mod-audio.github.io/COZMICS/zwabo-cozmic/1.0/manual.html
+Forum     https://forum.mod.audio/t/cozmic-asynchronous-delay-lines/10801
+Source    source/gen_exported.cpp (Max gen~ export; the generated code is available under GPLv3, see its header)
